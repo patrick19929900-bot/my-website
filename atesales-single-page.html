@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATE Sales | Heavy Equipment Sales, Repairs & Mobile Servicing</title>
+  
+  <!-- Typography & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* VARIABLES */
+    :root {
+      --bg-black: #08080a;
+      --bg-gray: #121318;
+      --bg-card: #181a22;
+      --steel-blue: #1e40af;
+      --steel-light: #3b82f6;
+      --bright-amber: #f59e0b;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* CUSTOM GRID & MESH */
+    .tech-grid {
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .metallic-mesh {
+      background-color: #08080a;
+      background-image: 
+        radial-gradient(circle at 50% 50%, rgba(30, 64, 175, 0.15) 0%, transparent 60%),
+        linear-gradient(45deg, #0e0f14 25%, transparent 25%), 
+        linear-gradient(-45deg, #0e0f14 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, #0e0f14 75%), 
+        linear-gradient(-45deg, transparent 75%, #0e0f14 75%);
+      background-size: 100% 100%, 20px 20px, 20px 20px, 20px 20px, 20px 20px;
+      background-position: center, 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+
+    .glass-panel {
+      background: rgba(24, 26, 34, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 1rem;
+    }
+
+    /* TYPOGRAPHY */
+    .font-display {
+      font-family: 'Barlow Condensed', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* 3D PERSPECTIVES */
+    .tilt-card {
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+      position: relative;
+    }
+
+    .tilt-card:hover {
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .isometric-container {
+      perspective: 1000px;
+    }
+
+    .isometric-truck {
+      transform: rotateX(20deg) rotateY(-30deg) rotateZ(3deg);
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .isometric-truck:hover {
+      transform: rotateX(15deg) rotateY(-18deg) rotateZ(2deg) scale(1.04);
+    }
+
+    /* GLOWS & TOAST */
+    .glow-overlay {
+      position: absolute;
+      pointer-events: none;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(30, 64, 175, 0.25) 0%, transparent 70%);
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s ease;
+      z-index: 1;
+    }
+
+    /* ANIMATIONS & EFFECTS */
+    .fade-in-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fade-in-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* LAYOUT & SECTIONS */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      transition: background 0.4s ease, border-color 0.4s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    header.scrolled {
+      background: rgba(8, 8, 10, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+      padding: 0.75rem 0 !important;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 0;
+      transition: padding 0.3s ease;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo span {
+      color: var(--bright-amber);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--bright-amber);
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero-sec {
+      padding: 9rem 0 6rem 0;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-sub {
+      color: var(--bright-amber);
+      font-size: 1.1rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      padding: 0.85rem 2rem;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-amber {
+      background: var(--bright-amber);
+      color: #000;
+      border: 1px solid var(--bright-amber);
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.2);
+    }
+
+    .btn-amber:hover {
+      background: #e08f00;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .hero-phone {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(24, 26, 34, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 1rem 1.5rem;
+      border-radius: 0.75rem;
+      width: fit-content;
+    }
+
+    .phone-icon {
+      color: var(--bright-amber);
+      background: rgba(245, 158, 11, 0.1);
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+    }
+
+    .phone-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .phone-val {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
+      font-family: 'Barlow Condensed', sans-serif;
+    }
+
+    /* STATS */
+    .stats-sec {
+      padding: 2rem 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .stat-num {
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--bright-amber);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-lbl {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* SERVICES */
+    .sec-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 4rem auto;
+    }
+
+    .sec-sub {
+      color: var(--steel-light);
+      font-size: 1rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.150em;
+      margin-bottom: 0.75rem;
+    }
+
+    .sec-title {
+      font-size: 2.8rem;
+      font-weight: 900;
+    }
+
+    .services-sec {
+      padding: 6rem 0;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 1rem;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .service-icon {
+      color: var(--bright-amber);
+      background: rgba(245, 158, 11, 0.08);
+      width: 4rem;
+      height: 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.75rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(245, 158, 11, 0.15);
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* PARTNERS */
+    .partners-sec {
+      padding: 6rem 0;
+      background: #0b0c10;
+    }
+
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .partner-card {
+      padding: 2.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .partner-head {
+      margin-bottom: 1.5rem;
+    }
+
+    .partner-logo-box {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .partner-tag {
+      font-size: 0.75rem;
+      font-mono: monospace;
+      color: var(--bright-amber);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .partner-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* WHY CHOOSE US */
+    .why-sec {
+      padding: 6rem 0;
+    }
+
+    .columns-3 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .why-icon {
+      color: var(--steel-light);
+      background: rgba(59, 130, 246, 0.08);
+      width: 3rem;
+      height: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(59, 130, 246, 0.15);
+      flex-shrink: 0;
+    }
+
+    .why-content h4 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .why-content p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* STOCK CTA BANNER (ANGLED) */
+    .stock-cta-sec {
+      margin: 4rem 0;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1e3a8a 0%, #0d1e4a 100%);
+      padding: 5rem 0;
+    }
+
+    .stock-cta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stock-info h2 {
+      font-size: 3rem;
+      font-weight: 900;
+      margin-bottom: 0.5rem;
+    }
+
+    .stock-info p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+    }
+
+    /* CONTACT SECTION */
+    .contact-sec {
+      padding: 6rem 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+    }
+
+    .contact-form-box {
+      background: var(--bg-card);
+      padding: 3rem;
+      border-radius: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-control {
+      width: 100%;
+      background: rgba(8, 8, 10, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 0.5rem;
+      padding: 1rem 1.25rem;
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--bright-amber);
+    }
+
+    .right-contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .address-card {
+      padding: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .address-card h4 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--steel-light);
+    }
+
+    .address-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .metadata-card {
+      padding: 1.5rem 2rem;
+      background: rgba(24, 26, 34, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 0.75rem;
+    }
+
+    .metadata-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      py-1;
+    }
+
+    .metadata-item .m-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .metadata-item .m-val {
+      color: #fff;
+      font-family: monospace;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #040405;
+      padding: 5rem 0 3rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-top: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--bright-amber);
+    }
+
+    .footer-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      color: #fff;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-icon {
+      background: rgba(255, 255, 255, 0.05);
+      width: 2.5rem;
+      height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+      background: var(--bright-amber);
+      color: #000;
+      transform: translateY(-2px);
+    }
+
+    .bottom-bar {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .why-sec .columns-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .partners-grid {
+        grid-template-columns: 1fr;
+      }
+      .why-sec .columns-3 {
+        grid-template-columns: 1fr;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hamburger {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body class="metallic-mesh tech-grid">
+
+  <!-- STICKY NAVBAR -->
+  <header>
+    <div class="container">
+      <nav class="nav-wrapper">
+        <a href="#home" class="logo font-display">ATE <span>Sales</span></a>
+        <ul class="nav-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#partners">Partners</a></li>
+          <li><a href="#stock">Stock</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger-btn">
+          <i data-lucide="menu" size="24"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="hero-sec">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="fade-in-on-scroll">
+          <div class="hero-sub uppercase font-display">Heavy Rig Rigging & Servicing Portal</div>
+          <h1 class="hero-title font-display">Built for Australia's Toughest Roads</h1>
+          <p class="hero-desc">John Geneztzakis and the team provide elite, high-durability heavy machinery servicing, hydraulic sidelifter repairs, SLA contract maintenance, and partner logistics across Melbourne and Victoria.</p>
+          
+          <div class="cta-group">
+            <a href="#contact" class="btn btn-amber">Get A Quote <i data-lucide="calculator"></i></a>
+            <a href="#stock" class="btn btn-outline">View Our Stock <i data-lucide="truck"></i></a>
+          </div>
+
+          <div class="hero-phone">
+            <div class="phone-icon text-bright-amber"><i data-lucide="phone-call"></i></div>
+            <div>
+              <div class="phone-label">24/7 Mobile Assist Lines</div>
+              <div class="phone-val">0481 986 844</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="isometric-container">
+          <div class="isometric-truck">
+            <!-- Isometric heavy prime mover SVG diagram -->
+            <svg viewBox="0 0 500 400" width="100%" height="auto">
+              <ellipse cx="250" cy="350" rx="180" ry="25" fill="rgba(30,64,175,0.25)" filter="blur(10px)"></ellipse>
+              <!-- Cabin blueprint base -->
+              <path d="M 60,260 L 160,220 L 160,330 L 60,345 Z" fill="#1e293b" stroke="#3b82f6" stroke-width="2"></path>
+              <path d="M 160,220 L 380,240 L 380,340 L 160,330 Z" fill="#0f172a" stroke="#1e40af" stroke-width="2"></path>
+              <!-- Windshield -->
+              <path d="M 60,260 L 60,200 L 120,180 L 160,220 Z" fill="rgba(56, 189, 248, 0.4)" stroke="#38bdf8" stroke-width="1.5"></path>
+              <!-- Orange detail stripes -->
+              <path d="M 60,310 L 160,290 L 160,298 L 60,318 Z" fill="#f59e0b"></path>
+              <!-- Wheels -->
+              <circle cx="110" cy="336" r="18" fill="#18181b" stroke="#374151" stroke-width="2"></circle>
+              <circle cx="210" cy="336" r="18" fill="#18181b" stroke="#374151" stroke-width="2"></circle>
+              <circle cx="280" cy="336" r="18" fill="#18181b" stroke="#374151" stroke-width="2"></circle>
+              <!-- Bulbar lights -->
+              <circle cx="55" cy="320" r="5" fill="#fff" filter="drop-shadow(0 0 8px #fff)"></circle>
+              <!-- Trailer container -->
+              <rect x="230" y="160" width="140" height="90" fill="#1e40af" stroke="#3b82f6" opacity="0.8"></rect>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="stats-sec">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card glass-panel tilt-card">
+          <div class="stat-num" data-target="2">0</div>
+          <div class="stat-lbl font-display">Victoria Locations</div>
+          <div class="stat-desc">Altona North & Laverton North facilities</div>
+        </div>
+        <div class="stat-card glass-panel tilt-card text-bright-amber">
+          <div class="stat-num" data-target="2015">0</div>
+          <div class="stat-lbl font-display">Established Since</div>
+          <div class="stat-desc">More than a decade of heavy transport engineering</div>
+        </div>
+        <div class="stat-card glass-panel tilt-card">
+          <div class="stat-num" data-target="100">0</div>
+          <div class="stat-lbl font-display">% Approved Agent</div>
+          <div class="stat-desc">Official partners for Steelbro & Howard Porter</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section id="services" class="services-sec">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-sub">Expert Rig Services</div>
+        <h2 class="sec-title font-display">What We Do</h2>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card glass-panel tilt-card">
+          <div class="service-icon"><i data-lucide="wrench"></i></div>
+          <h3 class="font-display">Repairs & Servicing</h3>
+          <p>Heavy duty trucks, sideloaders, bulk trailers, and prime movers. Dynamic repair cycles performed by certified specialists anytime, anywhere.</p>
+        </div>
+
+        <div class="service-card glass-panel tilt-card">
+          <div class="service-icon"><i data-lucide="truck"></i></div>
+          <h3 class="font-display">Mobile Mechanic</h3>
+          <p>Direct rapid deployment to your breakdown site. Armed with heavy machinery tools minimizing trailer fleet operational downtime.</p>
+        </div>
+
+        <div class="service-card glass-panel tilt-card">
+          <div class="service-icon"><i data-lucide="file-text"></i></div>
+          <h3 class="font-display">SLA Agreements</h3>
+          <p>Fixed-price long-term commercial SLAs. Regular safety scheduling audits and preventative hydraulic lubrication adjustments.</p>
+        </div>
+
+        <div class="service-card glass-panel tilt-card">
+          <div class="service-icon"><i data-lucide="package"></i></div>
+          <h3 class="font-display">Spare Parts Supply</h3>
+          <p>Direct access to structural parts, valves, seals and components for Steelbro, Howard Porter Group and Sino Trucks Australia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS SECTION -->
+  <section id="partners" class="partners-sec">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-sub">Direct Logistics Agency</div>
+        <h2 class="sec-title font-display">Certified Partners</h2>
+      </div>
+
+      <div class="partners-grid">
+        <div class="partner-card glass-panel tilt-card">
+          <div class="partner-head">
+            <div class="partner-logo-box font-display">Steelbro</div>
+            <div class="partner-tag">APPROVED AGENT</div>
+          </div>
+          <p>Certified repairs, warranty service, spare parts and logistics execution for leading container sidelifters and heavy mobile transport units across Victoria.</p>
+        </div>
+
+        <div class="partner-card glass-panel tilt-card">
+          <div class="partner-head">
+            <div class="partner-logo-box font-display">Howard Porter</div>
+            <div class="partner-tag">APPROVED AGENT</div>
+          </div>
+          <p>Endorsed engineering mechanics delivering structural rebuilds, hydraulic safety solutions, flatbeds repairs, and container slide assembly diagnostics.</p>
+        </div>
+
+        <div class="partner-card glass-panel tilt-card">
+          <div class="partner-head">
+            <div class="partner-logo-box font-display">Sino Trucks</div>
+            <div class="partner-tag">AUTHORIZED SALES & SERVICE</div>
+          </div>
+          <p>Sales pipeline, preventative truck services, and component sourcing for massive prime mover units, flatbeds, and custom heavy-duty setups.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="why-sec">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-sub">Our Commitment</div>
+        <h2 class="sec-title font-display">Why Choose Us</h2>
+      </div>
+
+      <div class="columns-3">
+        <div class="why-item">
+          <div class="why-icon"><i data-lucide="shield-check"></i></div>
+          <div class="why-content">
+            <h4 class="font-display">Elite Mechanics</h4>
+            <p>Our technicians are masterfully trained and take utmost pride in reinforcing structural integrity.</p>
+          </div>
+        </div>
+
+        <div class="why-item">
+          <div class="why-icon"><i data-lucide="clipboard-list"></i></div>
+          <div class="why-content">
+            <h4 class="font-display">Fault Inspections</h4>
+            <p>Comprehensive fault list report compiled digitally and sent straight to you on completion day.</p>
+          </div>
+        </div>
+
+        <div class="why-item">
+          <div class="why-icon"><i data-lucide="clock"></i></div>
+          <div class="why-content">
+            <h4 class="font-display">Scheduled Maintenance</h4>
+            <p>Predictive safety maintenance to identify wear cycles and avoid heavy on-road breakdowns.</p>
+          </div>
+        </div>
+
+        <div class="why-item">
+          <div class="why-icon"><i data-lucide="map-pin"></i></div>
+          <div class="why-content">
+            <h4 class="font-display">National Reach</h4>
+            <p>Substantial fleet network with premium repairs coverage spanning Australia wide.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CTA BANNER -->
+  <section id="stock" class="stock-cta-sec">
+    <div class="container">
+      <div class="stock-cta-row">
+        <div class="stock-info">
+          <h2 class="font-display">Heavy Rig Stock Inventory</h2>
+          <p>Browse our current range of certified new and used flatbeds, sideloaders, and prime movers.</p>
+        </div>
+        <a href="#contact" class="btn btn-amber">Request Stock Brochure <i data-lucide="file-symlink"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="contact-sec">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-sub">Get in Touch</div>
+        <h2 class="sec-title font-display">Contact Repairs</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-form-box">
+          <form id="ate-contact-form">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="form-name" class="form-control" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="form-phone" class="form-control" placeholder="0400 000 000" required>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="form-email" class="form-control" placeholder="john@email.com" required>
+            </div>
+            <div class="form-group">
+              <label>Message / Fleet Requirement</label>
+              <textarea id="form-msg" class="form-control" rows="5" placeholder="Details about your repairs, partner query, or machine stock inquiry..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-amber w-full" style="width: 100%; justify-content: center;">Send Dispatch Ticket <i data-lucide="send"></i></button>
+          </form>
+        </div>
+
+        <div class="right-contact-details">
+          <div class="address-card glass-panel tilt-card">
+            <h4><i data-lucide="map-pin"></i> Altona North HQ</h4>
+            <p>641 Kororoit Creek Rd,<br>Altona North VIC 3018</p>
+          </div>
+
+          <div class="address-card glass-panel tilt-card">
+            <h4><i data-lucide="map-pin"></i> Laverton North Hub</h4>
+            <p>Unit 3, 1 Westside Drive,<br>Laverton North VIC 3026</p>
+          </div>
+
+          <div class="metadata-card">
+            <div class="metadata-item" style="margin-bottom: 0.5rem;">
+              <span class="m-label">Registered Owner</span>
+              <span class="m-val" style="color: var(--bright-amber);">John Geneztzakis</span>
+            </div>
+            <div class="metadata-item" style="margin-bottom: 0.5rem;">
+              <span class="m-label">Direct Phone</span>
+              <span class="m-val">0481 986 844</span>
+            </div>
+            <div class="metadata-item" style="margin-bottom: 0.5rem;">
+              <span class="m-label">Central Email</span>
+              <span class="m-val">john@atesales.com.au</span>
+            </div>
+            <div class="metadata-item">
+              <span class="m-label">Licence Number</span>
+              <span class="m-val">MVRL59905</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container overflow-hidden">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="logo font-display" style="margin-bottom: 1rem;">ATE <span>Sales</span></a>
+          <p class="footer-desc">Coast to Coast Heavy Equipment Pty Ltd t/as Equipment Repairs & Services (subsidiary of All Transport Equipment Sales Pty Ltd).</p>
+          <div class="social-row">
+            <a href="#" class="social-icon"><i data-lucide="facebook"></i></a>
+            <a href="#" class="social-icon"><i data-lucide="twitter"></i></a>
+            <a href="#" class="social-icon"><i data-lucide="linkedin"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title font-display">Nav Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#partners">Partners</a></li>
+            <li><a href="#stock">Stock</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title font-display">Contact Info</h4>
+          <ul class="footer-links" style="color: var(--text-muted); font-size: 0.9rem;">
+            <li class="flex items-center gap-1.5"><i data-lucide="phone" size="14"></i> 0481 986 844</li>
+            <li class="flex items-center gap-1.5"><i data-lucide="mail" size="14"></i> john@atesales.com.au</li>
+            <li class="flex items-center gap-1.5"><i data-lucide="globe" size="14"></i> atesales.com.au</li>
+            <li class="flex items-center gap-1.5"><i data-lucide="shield" size="14"></i> Licence: MVRL59905</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <div>&copy; 2026 Coast to Coast Heavy Equipment Pty Ltd. All Rights Reserved.</div>
+        <div>Melbourne, Victoria, Australia</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Sticky Navbar shadow on scroll
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // 3D Card Tilt mousemove effect
+    const cards = document.querySelectorAll('.tilt-card');
+    cards.forEach(card => {
+      // Glow overlay append
+      const glow = document.createElement('div');
+      glow.classList.add('glow-overlay');
+      card.appendChild(glow);
+
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = -((y - centerY) / centerY) * 10;
+        const rotateY = ((x - centerX) / centerX) * 10;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+        glow.style.opacity = '1';
+        glow.style.left = `${x}px`;
+        glow.style.top = `${y}px`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        glow.style.opacity = '0';
+      });
+    });
+
+    // Hamburger Mobile Menu toggle
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const navLinks = document.querySelector('.nav-links');
+    hamburgerBtn.addEventListener('click', () => {
+      if (navLinks.style.display === 'flex') {
+        navLinks.style.display = 'none';
+      } else {
+        navLinks.style.display = 'flex';
+        navLinks.style.flexDirection = 'column';
+        navLinks.style.position = 'absolute';
+        navLinks.style.top = '100%';
+        navLinks.style.left = '0';
+        navLinks.style.width = '100%';
+        navLinks.style.background = '#08080a';
+        navLinks.style.padding = '1.5rem';
+        navLinks.style.borderBottom = '1px solid rgba(255,255,255,0.1)';
+        navLinks.style.zIndex = '99';
+      }
+    });
+
+    // Count Up Animations on Scroll
+    const stats = document.querySelectorAll('.stat-num');
+    const observerOptions = {
+      threshold: 0.5
+    };
+
+    const countUp = (element) => {
+      const target = +element.getAttribute('data-target');
+      let count = 0;
+      const speed = target > 100 ? 15 : 100;
+      const increment = Math.ceil(target / speed);
+      
+      const updateCount = () => {
+        count += increment;
+        if (count >= target) {
+          element.innerText = target;
+        } else {
+          element.innerText = count;
+          setTimeout(updateCount, 40);
+        }
+      };
+      updateCount();
+    };
+
+    const statsObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          countUp(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    stats.forEach(stat => statsObserver.observe(stat));
+
+    // Intersection Observer for scroll triggers
+    const fadeIns = document.querySelectorAll('.fade-in-on-scroll');
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeIns.forEach(el => fadeObserver.observe(el));
+
+    // Form submission processing
+    const form = document.getElementById('ate-contact-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Repairs SLA Inquiry received! Our manager John Geneztzakis will dispatch a ticket to your mobile promptly.');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
